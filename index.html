@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <meta name="description" content="Isotope Sextant — an atmospheric alignment-driven cosmic horror game.">
+  <title>ISOTOPE SEXTANT</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="./">ISOTOPE <span>SEXTANT</span></a>
+      <div class="top-meta"><span class="live-dot"></span> CONTAINMENT SYSTEM // ONLINE</div>
+    </header>
+    <section class="game-frame" aria-label="Game">
+      <canvas id="game" width="960" height="600" aria-label="Isotope Sextant game area"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+    </section>
+    <footer class="footer">
+      <span>WASD / ARROWS MOVE</span><span>MOUSE AIM · E ALIGN · SHIFT DASH</span><span>ESC PAUSE</span>
+    </footer>
+    <p class="mobile-note">For the full experience, play on a keyboard and mouse.</p>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
