@@ -16,4 +16,3 @@ export const level2={
  batteryDrain:1.35
 };
 export default level2;
-}
