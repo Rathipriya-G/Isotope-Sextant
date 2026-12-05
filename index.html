@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07131c">
-  <meta name="description" content="Isotope Sextant — an atmospheric alignment-driven cosmic horror game.">
+  <meta name="description" content="Isotope Sextant — an atmospheric two-level alignment-driven cosmic horror game for desktop and mobile.">
   <title>ISOTOPE SEXTANT</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -20,6 +20,21 @@
       <div class="scanlines" aria-hidden="true"></div>
       <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
       <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+    </section>
+    <section class="touch-controls" aria-label="Touch game controls">
+      <div class="touch-help">TAP THE PLAYFIELD TO AIM · USE THE PAD TO MOVE</div>
+      <div class="touch-row">
+        <div class="move-pad" aria-label="Movement pad">
+          <button type="button" data-key="w" aria-label="Move up">▲</button>
+          <div><button type="button" data-key="a" aria-label="Move left">◀</button><button type="button" data-key="s" aria-label="Move down">▼</button><button type="button" data-key="d" aria-label="Move right">▶</button></div>
+        </div>
+        <div class="action-pad">
+          <button type="button" class="action-button align-button" data-key="e">HOLD TO ALIGN</button>
+          <button type="button" class="action-button dash-button" data-key="shift">HOLD TO DASH</button>
+          <button type="button" class="action-button" data-action="pause">PAUSE / RESUME</button>
+          <button type="button" class="action-button" data-action="start">START / CONTINUE</button>
+        </div>
+      </div>
     </section>
     <footer class="footer">
       <span>WASD / ARROWS MOVE</span><span>MOUSE AIM · E ALIGN · SHIFT DASH</span><span>ESC PAUSE</span>
