@@ -1,7 +1,7 @@
 export class Input{
  constructor(canvas){
   this.keys=new Set();this.virtualKeys=new Set();this.pointer={x:480,y:300,down:false};this.canvas=canvas;this.paused=false;this.tap=false;
-  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();this.keys.add(k);if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='escape')this.paused=!this.paused;});
+  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();this.keys.add(k);if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='escape'&&!e.repeat)this.paused=!this.paused;});
   window.addEventListener('keyup',e=>this.keys.delete(e.key.toLowerCase()));
   const point=e=>{const r=canvas.getBoundingClientRect();this.pointer.x=(e.clientX-r.left)*canvas.width/r.width;this.pointer.y=(e.clientY-r.top)*canvas.height/r.height};
   canvas.addEventListener('pointermove',point);
@@ -10,7 +10,7 @@ export class Input{
   window.addEventListener('pointercancel',()=>this.pointer.down=false);
   document.querySelectorAll('[data-key]').forEach(button=>{
    const key=button.dataset.key;
-   const press=e=>{e.preventDefault();this.virtualKeys.add(key);button.classList.add('pressed');if(key==='enter')this.tap=true};
+   const press=e=>{e.preventDefault();this.virtualKeys.add(key);button.classList.add('pressed')};
    const release=e=>{e.preventDefault();this.virtualKeys.delete(key);button.classList.remove('pressed')};
    button.addEventListener('pointerdown',e=>{button.setPointerCapture?.(e.pointerId);press(e)});
    button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
