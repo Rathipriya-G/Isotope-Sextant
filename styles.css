@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#050b11;--panel:#0a1821;--line:#1d3944;--cyan:#70f4e4;--muted:#72909a;--white:#d9f0ec;--red:#ff6478}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 35%,#10232b 0%,#071119 48%,#03070b 100%);color:var(--white);font-family:'IBM Plex Mono',monospace}
+body{display:grid;place-items:center;padding:24px}.shell{width:min(100%,1040px)}.topbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 13px}
+.wordmark{font:700 20px 'Rajdhani',sans-serif;letter-spacing:.2em;color:#e4f8f3;text-decoration:none}.wordmark span{color:var(--cyan)}.top-meta,.footer{font-size:9px;letter-spacing:.16em;color:var(--muted)}.live-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.game-frame{position:relative;border:1px solid #31515b;background:#03080d;box-shadow:0 0 0 5px #08151d,0 25px 90px #000b;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;cursor:crosshair}.scanlines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0,#ffffff05 1px,transparent 1px,transparent 4px);opacity:.28}
+.corner{position:absolute;width:16px;height:16px;border-color:var(--cyan);opacity:.75}.corner-tl{top:8px;left:8px;border-top:1px solid;border-left:1px solid}.corner-tr{top:8px;right:8px;border-top:1px solid;border-right:1px solid}.corner-bl{bottom:8px;left:8px;border-bottom:1px solid;border-left:1px solid}.corner-br{bottom:8px;right:8px;border-bottom:1px solid;border-right:1px solid}
+.footer{display:flex;justify-content:space-between;padding:17px 4px 0}.mobile-note{display:none;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:650px){body{padding:10px}.top-meta{font-size:7px}.footer{font-size:7px;gap:8px}.footer span:nth-child(2){text-align:center}}
+@media(pointer:coarse){.mobile-note{display:block}}
