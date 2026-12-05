@@ -6,13 +6,14 @@ export const level2={
   {x:665,y:355,radius:102,angle:Math.PI/3}
  ],
  shoals:[
-  {x:210,y:350,r:34,phase:1,speed:1.1},
-  {x:490,y:180,r:38,phase:2,speed:-.9},
-  {x:760,y:260,r:32,phase:0,speed:1.25},
-  {x:520,y:460,r:27,phase:3,speed:.8}
+  {x:210,y:350,r:34,phase:1,speed:.9},
+  {x:490,y:180,r:38,phase:2,speed:-.75},
+  {x:760,y:260,r:32,phase:0,speed:1.0},
+  {x:520,y:460,r:27,phase:3,speed:.68}
  ],
  spawn:{x:480,y:520},
- hint:'LEVEL 2 · TWO RINGS, FOUR SHOALS — KEEP MOVING AND ALIGN BOTH',
- batteryDrain:2.2
+ hint:'LEVEL 2 · TWO RINGS, FOUR SHOALS — ALIGN BOTH GOLD-MARKED LANES',
+ batteryDrain:1.35
 };
 export default level2;
+}
