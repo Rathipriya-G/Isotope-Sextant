@@ -8,7 +8,7 @@ export class Game{
   this.elapsed+=dt;this.shoals.forEach(s=>s.update(dt,this.elapsed));this.player.update(dt,this.input,this.input.pointer,this.particles,this.audio);this.sextant.update(dt,this.player,this.input.pointer,this.input,this.audio);this.particles.update(dt);
   if(hitsShoal(this.player,this.shoals)){if(this.player.damage())this.audio.hit();if(this.player.battery[1]<=0)this.state='lost'}
   if(trailBlocks(this.player,this.particles.trails)){this.player.battery[1]=Math.max(0,this.player.battery[1]-dt*13);if(this.player.battery[1]<=0)this.state='lost'}
-  this.player.battery[1]=Math.max(0,this.player.battery[1]-this.level.batteryDrain*dt*.12);
+  this.player.battery[1]=Math.max(0,this.player.battery[1]-this.level.batteryDrain*dt);
   for(let i=0;i<this.rings.length;i++){const r=this.rings[i];if(r.progress===0&&this.sextant.locked&&inSafeLane(this.player,r,r.angle)){r.progress=1;this.completed++;this.score+=250;this.particles.burst(r.x,r.y);this.sextant.reset();this.audio.align();if(this.completed>=this.level.goal)this.completeLevel()}}
   if(this.player.battery[1]<=0)this.state='lost';
  }
