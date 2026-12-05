@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07131c">
-  <meta name="description" content="Isotope Sextant — an atmospheric two-level alignment-driven cosmic horror game for desktop and mobile.">
+  <meta name="description" content="Isotope Sextant — a two-level alignment-driven cosmic navigation game for desktop and mobile.">
   <title>ISOTOPE SEXTANT</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -16,7 +16,10 @@
       <div class="top-meta"><span class="live-dot"></span> CONTAINMENT SYSTEM // ONLINE</div>
     </header>
     <section class="game-frame" aria-label="Game">
-      <canvas id="game" width="960" height="600" aria-label="Isotope Sextant game area"></canvas>
+      <canvas id="game" width="960" height="600" aria-label="Isotope Sextant game area">
+        Your browser does not support the HTML canvas element. Please use a current browser.
+      </canvas>
+      <div id="game-status" class="boot-error" role="alert" aria-live="assertive" hidden></div>
       <div class="scanlines" aria-hidden="true"></div>
       <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
       <div class="corner corner-bl"></div><div class="corner corner-br"></div>
@@ -40,7 +43,27 @@
       <span>WASD / ARROWS MOVE</span><span>MOUSE AIM · E ALIGN · SHIFT DASH</span><span>ESC PAUSE</span>
     </footer>
     <p class="mobile-note">Laptop: keyboard + mouse · Phone: touch controls below the game</p>
+    <noscript><p class="boot-error">JavaScript is required to play Isotope Sextant. Enable JavaScript and reload this page.</p></noscript>
   </main>
+  <script>
+    (() => {
+      const status = document.getElementById('game-status');
+      const showError = (message) => {
+        status.hidden = false;
+        status.textContent = 'GAME COULD NOT START\n' + message + '\nCheck that all game files are available, then reload.';
+      };
+      window.addEventListener('error', (event) => {
+        if (event.target && event.target !== window) {
+          showError('A game file failed to load.');
+        } else {
+          showError(event.message || 'A JavaScript error occurred.');
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        showError(event.reason && event.reason.message ? event.reason.message : 'A game module failed to initialize.');
+      });
+    })();
+  </script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>

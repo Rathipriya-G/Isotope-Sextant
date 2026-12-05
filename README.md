@@ -1,40 +1,53 @@
 # Isotope Sextant
 
-**An alignment-driven cosmic horror navigation game.** Chart a route through a decaying cyclotron array before the particle tide closes around you.
+**An alignment-driven cosmic navigation game.** Chart a route through a decaying cyclotron array before the particle tide closes around you.
 
-## Play
-Open [the game](./index.html) through a static web server. Because the project uses JavaScript ES modules, do not launch it with a restrictive `file://` URL.
+## Project status
 
-- VS Code: install/use Live Server, then open `index.html`.
-- Python: run `python -m http.server 8000` in the project folder and visit `http://localhost:8000`.
+This version is being prepared on the `feature/two-level-game-final` branch. It is **not deployed by this change**. Wait for explicit approval before publishing it.
 
-## Controls
-| Input | Action |
-|---|---|
-| WASD / Arrow keys | Move the pilot |
-| Mouse | Aim the sextant reticle |
-| Hold E | Calibrate the horizon mirror while aligned |
-| Shift | High-speed dash (uses the dash cell) |
-| Esc | Pause / resume |
-| Enter | Start / continue |
-| R | Restart after a run |
+## Before you start
+
+The game opens with a briefing screen. Read the instructions, then press **Enter** or tap **START / CONTINUE**.
+
+## Objective
+
+1. Aim the sextant reticle toward the gold marker on the ring.
+2. Hold **E** (or **HOLD TO ALIGN** on a phone) until the sextant locks.
+3. Move to the ring perimeter and enter the gold-marked lane to record the alignment.
+4. Avoid moving shoals and keep the gold containment bar above zero.
 
 ## Levels
-1. **The Quiet Array** — learn to align the mirror and enter the safe lane while two shoals drift through the calibration chamber.
-2. **The Split Horizon** — align two containment rings while navigating four moving shoals and managing a faster containment drain.
 
-## Systems
-- Dual independent energy cells: dash energy regenerates while containment energy is lost to hazards and decay.
-- Sextant lock requires a steady reticle and a held calibration input.
-- Moving shoals cause containment damage; decaying particle traces obstruct navigation.
-- Win, loss, pause, intermission, and instant restart states.
-- Synthesized sound cues are generated locally with the Web Audio API; audio starts after player interaction.
+- **Level 1 — The Quiet Array:** one containment ring and two moving shoals. Complete the ring to unlock Level 2.
+- **Level 2 — The Split Horizon:** two rings that must be completed in sequence, with four moving shoals. Complete both rings to win.
 
-## Tech
-Vanilla JavaScript ES modules, HTML5 Canvas, CSS, no build step and no external runtime dependencies.
+## Controls
 
-## Development
-Serve the repository root over HTTP. The canvas is rendered at 960×600 and scales responsively. See [gameplay notes](docs/gameplay.md), [architecture](docs/architecture.md), and [test checklist](docs/testing.md).
+| Action | Laptop / desktop | Phone / tablet |
+|---|---|---|
+| Move | WASD or arrow keys | On-screen direction pad |
+| Aim | Move the mouse | Tap the playfield |
+| Align | Hold E | Hold **HOLD TO ALIGN** |
+| Dash | Hold Shift while moving | Hold **HOLD TO DASH** while moving |
+| Pause / resume | Esc | **PAUSE / RESUME** |
+| Start / continue | Enter | **START / CONTINUE** |
+| Restart after win/loss | R | **START / CONTINUE** |
 
-## Credits
-Created as the G0743 game prototype. All game logic and visuals are original project code.
+On a phone, use the direction pad to move and tap different places in the playfield to aim. Touch controls appear below the game on touch-screen devices.
+
+## Energy and hazards
+
+- The cyan dash cell recharges when you are not dashing.
+- The gold containment cell drains over time and when hazards hit you.
+- Shoals and fresh dash trails are dangerous. Keep moving and avoid contact.
+- If containment reaches zero, the run ends. Restart to try again.
+
+## Run locally
+
+Serve the repository over HTTP instead of opening the HTML file directly.
+
+- VS Code: use Live Server and open `index.html`.
+- Python: run `python -m http.server 8000` in the project folder, then visit `http://localhost:8000`.
+
+The project uses vanilla JavaScript ES modules, HTML5 Canvas, and CSS. No build step or external runtime dependencies are required.
